@@ -189,7 +189,7 @@ export default function SectionTransition({ id, title, caption, children, hideTi
                                 <h2 className="section-stack-name">{title}</h2>
                                 <p className="section-stack-caption">{caption}</p>
 
-                                {/* Animated Stats Counters: Projects 10+, Skills 5+, Experience 2+ */}
+                                {/* Animated Stats Counters: Projects 10+, Skills 5+, Experience 3+ */}
                                 <div className="section-stack-stats">
                                     <div className="section-stack-stat">
                                         <AnimatedCounter value={10} suffix="+" reducedMotion={reducedMotion} />
@@ -202,7 +202,7 @@ export default function SectionTransition({ id, title, caption, children, hideTi
                                     </div>
                                     <span className="section-stack-stat-divider" aria-hidden="true" />
                                     <div className="section-stack-stat">
-                                        <AnimatedCounter value={2} suffix="+" reducedMotion={reducedMotion} />
+                                        <AnimatedCounter value={3} suffix="+" reducedMotion={reducedMotion} />
                                         <span className="section-stack-stat-label">Years Experience</span>
                                     </div>
                                 </div>

@@ -14,55 +14,14 @@ const navLinks = [
     { label: "Contact", id: "contact", Icon: Mail },
 ];
 
-// The bottom dock is intentionally short, like a native mobile app tab bar.
-// Education remains available in the unchanged header navigation.
-const mobilePillLinks = navLinks.filter(({ id }) => ["home", "projects", "about", "skills", "contact"].includes(id));
-
 function Navbar() {
     const [activeSection, setActiveSection] = useState("home");
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [isPillVisible, setIsPillVisible] = useState(false);
     const navRef = useRef(null);
     const { isDark, setIsDark } = useTheme();
     const navigate = useNavigate();
     const location = useLocation();
     const isHeroSection = location.pathname === "/" && activeSection === "home";
-
-    useEffect(() => {
-        let previousScrollY = window.scrollY;
-        let previousDirection = 0;
-        let accumulatedScroll = 0;
-        const directionThreshold = 8;
-
-        const handleScroll = () => {
-            const currentScrollY = Math.max(0, window.scrollY);
-            const distance = currentScrollY - previousScrollY;
-            previousScrollY = currentScrollY;
-
-            if (window.innerWidth > 767 || Math.abs(distance) < 1) return;
-
-            const direction = Math.sign(distance);
-            if (direction !== previousDirection) {
-                previousDirection = direction;
-                accumulatedScroll = 0;
-            }
-            accumulatedScroll += Math.abs(distance);
-
-            if (currentScrollY <= 24) {
-                setIsPillVisible(false);
-                accumulatedScroll = 0;
-                return;
-            }
-
-            if (accumulatedScroll >= directionThreshold) {
-                setIsPillVisible(direction > 0);
-                accumulatedScroll = 0;
-            }
-        };
-
-        window.addEventListener("scroll", handleScroll, { passive: true });
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
 
     useEffect(() => {
         const handleResize = () => {
@@ -277,33 +236,6 @@ function Navbar() {
                     <div className="mobile-menu-footer">
                         <p className="mobile-menu-tagline">AI Undergraduate · Software Developer</p>
                     </div>
-                </motion.div>
-            )}
-        </AnimatePresence>
-
-        <AnimatePresence>
-            {!isHeroSection && isPillVisible && !isMobileMenuOpen && (
-                <motion.div
-                    className="mobile-pill-nav"
-                    role="navigation"
-                    aria-label="Mobile navigation"
-                    initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 18, scale: 0.96 }}
-                    transition={{ duration: 0.24, ease: "easeOut" }}
-                >
-                    {mobilePillLinks.map(({ label, id, Icon }) => (
-                        <a
-                            key={id}
-                            href={"/#" + id}
-                            onClick={event => handleNavClick(event, id)}
-                            className={activeSection === id ? "active" : ""}
-                            aria-current={activeSection === id ? "location" : undefined}
-                        >
-                            <Icon size={18} strokeWidth={activeSection === id ? 2.2 : 1.8} aria-hidden="true" />
-                            <span>{label}</span>
-                        </a>
-                    ))}
                 </motion.div>
             )}
         </AnimatePresence>

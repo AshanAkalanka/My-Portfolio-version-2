@@ -19,7 +19,7 @@ const projects = [
         description: "A modern booking platform for discovering tours, checking availability, and planning memorable trips.",
         longDescription:
             "A visual travel experience that helps visitors explore destinations and move smoothly from inspiration to planning. The project focuses on strong destination imagery, accessible content, and a responsive booking flow that works comfortably across devices.",
-        tech: ["React", "Tailwind CSS", "MongoDB"],
+        tech: ["React", "Node.js", "Tailwind CSS", "MongoDB"],
         image: projectPreview("Travel web"),
         sourceUrl: "https://github.com/AshanAkalanka/Travel-Web.git",
     },
@@ -74,7 +74,7 @@ const projects = [
         description: "A live weather experience that presents forecasts and current conditions through a simple interface.",
         longDescription:
             "This weather application retrieves live forecast data and turns it into a quick, readable experience. The design prioritizes the information people need most while keeping the interface lightweight and responsive.",
-        tech: ["React", "Node.js", "OpenWeather API"],
+        tech: ["React", "Node.js", "OpenWeather API", "Gemini API"],
         image: projectPreview("weather site"),
         sourceUrl: "https://github.com/AshanAkalanka/Weather-App.git",
     },
@@ -96,7 +96,7 @@ const projects = [
         description: "A cinema-inspired movie platform for exploring films, discovering favorites, and managing a personal watchlist.",
         longDescription:
             "MovieNest brings movie discovery and a personal cinema experience into one interface. The design combines film imagery, search, and account access with space for favorites and a watchlist.",
-        tech: ["Next.js", "Node.js", "MongoDB", "Microservices"],
+        tech: ["React", "Next.js", "MongoDB", "Microservices"],
         image: projectPreview("movie"),
         sourceUrl: "https://github.com/AshanAkalanka/Movie-Website.git",
     },

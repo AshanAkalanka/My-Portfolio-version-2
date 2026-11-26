@@ -19,9 +19,8 @@ export default function About({ id = "about" }) {
                         <p className="about-tagline">A curious mind, a builder at heart</p>
                     </Reveal>
                     <Reveal className="about-copy" delay={0.08}>
-                        <p>I'm Ashan, a third-year <strong>Artificial Intelligence undergraduate at SLIIT</strong> with a love for building things that make a difference.</p>
-                        <p>My work sits at the intersection of software development, thoughtful interfaces, and intelligent systems. I enjoy understanding how things work, breaking down complex problems, and turning ideas into useful applications.</p>
-                        <p>There's always something new to learn. Right now, I'm sharpening my skills in full-stack development and exploring what AI can bring to the experiences we use every day.</p>
+                        <p>I'm Ashan, a third-year <strong>Artificial Intelligence undergraduate at the Sri Lanka Institute of Information Technology (SLIIT)</strong>, with a strong interest in software engineering and intelligent technologies. I enjoy designing and developing software solutions, solving complex problems, and turning ideas into practical applications.</p>
+                        <p>My interests span full-stack development, software design, and artificial intelligence. I'm particularly interested in combining these areas to build efficient, scalable applications and explore new ways AI can solve real-world problems. I’m always looking to expand my knowledge, experiment with new technologies, and grow as a developer.</p>
                     </Reveal>
                     <a className="design-text-link about-contact-link" href="#contact">Let's build something together <ArrowRight size={22} aria-hidden="true" /></a>
                 </div>

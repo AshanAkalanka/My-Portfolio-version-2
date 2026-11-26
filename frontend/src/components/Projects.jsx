@@ -3,7 +3,8 @@ import { AnimatePresence, motion, useInView, useIsPresent, useReducedMotion } fr
 import { FiGithub as Github, FiImage as ImageIcon, FiPause, FiPlay, FiCloud, FiCode, FiLayers, FiGitBranch, FiChevronDown, FiSmartphone, FiCheck } from "react-icons/fi";
 import { FiArrowRight as ArrowRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { FaJava } from "react-icons/fa";
-import { SiReact, SiNodedotjs, SiMysql, SiTailwindcss, SiSpringboot, SiHtml5, SiCss3, SiJavascript, SiNextdotjs, SiExpress, SiMongodb, SiDotnet, SiPostgresql, SiPython, SiDocker, SiGooglegemini, SiYoutube } from "react-icons/si";
+import { SiReact, SiNodedotjs, SiMysql, SiTailwindcss, SiSpringboot, SiHtml5, SiCss3, SiJavascript, SiNextdotjs, SiExpress, SiMongodb, SiDotnet, SiPostgresql, SiPython, SiDocker, SiGooglegemini, SiYoutube, SiFlutter } from "react-icons/si";
+import { TbBrandReactNative } from "react-icons/tb";
 import ProgressiveImage from "./ProgressiveImage";
 import SectionHeader from "./SectionHeader";
 import Reveal from "./Reveal";
@@ -40,6 +41,8 @@ const archiveTechIcons = {
     "Microservices": { Icon: FiLayers, color: "#526278", darkColor: "#bac9dd" },
     "Docker": { Icon: SiDocker, color: "#1d83c1", darkColor: "#68c3f5" },
     "Gemini API": { Icon: SiGooglegemini, color: "#4285f4", darkColor: "#91b7ff" },
+    "Flutter": { Icon: SiFlutter, color: "#02569b", darkColor: "#54c5f8" },
+    "React Native": { Icon: TbBrandReactNative, color: "#087ea4", darkColor: "#61dafb" },
 };
 
 function ArchiveTech({ tech, project = false }) {
