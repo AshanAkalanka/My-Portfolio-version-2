@@ -3370,3 +3370,12 @@ button:disabled { cursor: wait; opacity: .65; }
   background: #33ff94;
   box-shadow: 0 0 12px rgba(51, 255, 148, 0.65);
 }
+
+/* Additional skill categories */
+.skill-square-card--mobile { --skill-accent: #06b6d4; }
+.skill-square-card--cloud { --skill-accent: #3b82f6; }
+.skill-square-card--engineering { --skill-accent: #10b981; }
+.skill-square-card--mobile::before,
+.skill-square-card--cloud::before,
+.skill-square-card--engineering::before { background: var(--skill-accent); }
+.skill-square-card { min-height: min-content; }

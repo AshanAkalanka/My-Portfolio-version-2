@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiHome as Home, FiUser as UserRound, FiBookOpen as GraduationCap, FiCode as Code2, FiFolder as FolderKanban, FiMail as Mail } from "react-icons/fi";
+import { FiAward as Award, FiHome as Home, FiUser as UserRound, FiBookOpen as GraduationCap, FiCode as Code2, FiFolder as FolderKanban, FiMail as Mail } from "react-icons/fi";
 import { PiSunDuotone as Sun, PiMoonStarsDuotone as Moon } from "react-icons/pi";
 import { useTheme } from "../context/ThemeContext";
 
@@ -11,6 +11,7 @@ const navLinks = [
     { label: "About", id: "about", Icon: UserRound },
     { label: "Skills", id: "skills", Icon: Code2 },
     { label: "Education", id: "education", Icon: GraduationCap },
+    { label: "Certificates", id: "certificates", Icon: Award },
     { label: "Contact", id: "contact", Icon: Mail },
 ];
 

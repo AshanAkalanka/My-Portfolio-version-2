@@ -14,9 +14,10 @@ import usePageVisibility from "../hooks/usePageVisibility";
 
 const cardSlugs = ["apartment-management-system", "music-platform"];
 const cardProjects = cardSlugs.map(slug => projects.find(project => project.slug === slug));
-const archive = projects.filter(project => !cardSlugs.includes(project.slug));
-const initialArchiveCount = Math.max(0, 10 - cardProjects.length);
-const slides = [projects.find(project => project.slug === "ai-grocery-system"), ...cardProjects, ...archive.filter(project => project.slug !== "ai-grocery-system")];
+const otherProjects = projects.filter(project => !cardSlugs.includes(project.slug));
+const archive = [...cardProjects, ...otherProjects];
+const initialArchiveCount = 10;
+const slides = [projects.find(project => project.slug === "ai-grocery-system"), ...cardProjects, ...otherProjects.filter(project => project.slug !== "ai-grocery-system")];
 const archiveTechIcons = {
     "Java spring boot": { Icon: FaJava, label: "Java Spring Boot", color: "#b45309", darkColor: "#fb923c" },
     "React": { Icon: SiReact, color: "#087ea4", darkColor: "#61dafb" },
@@ -189,7 +190,7 @@ export default function Projects({ id = "projects" }) {
                 <div className="archive-heading"><h3>More things I've built</h3><span>{String(archive.length).padStart(2, "0")} more projects</span></div>
                 <div id="project-archive" className="archive-list">{visibleArchive.map((project, index) => (
                     <Reveal as="a" delay={index < initialArchiveCount ? index * 0.04 : 0} whileHover={{ x: 4 }} href={project.sourceUrl} key={project.slug} target={project.sourceUrl === "#" ? undefined : "_blank"} rel={project.sourceUrl === "#" ? undefined : "noreferrer"} onClick={project.sourceUrl === "#" ? event => event.preventDefault() : undefined} aria-disabled={project.sourceUrl === "#" || undefined} className="archive-row" aria-label={"View " + project.title + " project on GitHub"}>
-                        <span className="archive-number">{String(index + cardProjects.length + 1).padStart(2, "0")}</span>
+                        <span className="archive-number">{String(index + 1).padStart(2, "0")}</span>
                         <div><h4>{project.title}</h4><p>{project.description}</p></div>
                         <span className="archive-tech">{project.tech.map(tech => <ArchiveTech key={tech} tech={tech} />)}</span>
                         <ArrowRight size={24} aria-hidden="true" />

@@ -10,7 +10,7 @@ const projects = [
             "This learning platform brings course content, student progress, and day-to-day learning tools into one clear experience. The interface was designed to make navigation simple for students while giving educators an organized way to manage learning activities.",
         tech: ["React", "Node.js", "Express", "MySQL"],
         image: projectPreview("EduFlow"),
-        sourceUrl: "https://github.com/AshanAkalanka/Online-Course-Platform.git",
+        sourceUrl: "https://github.com/AshanAkalanka/Course-platform",
     },
     {
         slug: "travel-website",
@@ -32,7 +32,7 @@ const projects = [
             "This grocery management system uses intelligent features to make shopping and household planning easier. It combines practical inventory workflows with recommendations and automation, presented through an approachable interface for everyday use.",
         tech: ["Python", "React", "PostgreSQL", "Docker", "Gemini API"],
         image: projectPreview("grocery"),
-        sourceUrl: "https://github.com/IT24101219/ai-grocery-project.git",
+        sourceUrl: "https://github.com/AshanAkalanka/Updated_AI_Grocery_Store",
     },
     {
         slug: "expenses-tracker",
@@ -43,7 +43,7 @@ const projects = [
             "The expenses tracker turns everyday financial records into an easy-to-understand overview. Users can organize transactions, follow spending patterns, and quickly understand their balance through a clean dashboard and clear visual summaries.",
         tech: ["Java spring boot", "React", "MySQL"],
         image: projectPreview("expense"),
-        sourceUrl: "https://github.com/AshanAkalanka",
+        sourceUrl: "https://github.com/AshanAkalanka/Expense-tracker",
     },
     {
         slug: "personal-portfolio",
@@ -109,7 +109,7 @@ const projects = [
             "SoundScape puts music discovery and playback at the center of the experience. Its interface brings together genre browsing, recommended tracks, search, and personal playlists around a persistent music player.",
         tech: ["React", "MongoDB", "Node.js", "YouTube API", "Python AI Agents"],
         image: projectPreview("music"),
-        sourceUrl: "#",
+        sourceUrl: "https://github.com/AshanAkalanka/Soundscape",
     },
     {
         slug: "coffee-shop",
@@ -120,7 +120,7 @@ const projects = [
             "Morning Mug presents a coffee-shop menu through rich photography and a clear browsing experience. Visitors can explore coffee, cold drinks, pastries, and food, with account and order access kept close at hand.",
         tech: [".NET", "React", "MongoDB"],
         image: projectPreview("coffee"),
-        sourceUrl: "#",
+        sourceUrl: "https://github.com/AshanAkalanka/Food-app-and-web",
     },
 ];
 

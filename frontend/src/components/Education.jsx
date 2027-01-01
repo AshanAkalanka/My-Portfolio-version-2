@@ -14,7 +14,7 @@ import {
     FiBriefcase
 } from "react-icons/fi";
 import { TbBrain, TbNetwork } from "react-icons/tb";
-import { SiGoogle, SiCoursera, SiUdemy } from "react-icons/si";
+import { SiGoogle } from "react-icons/si";
 import Reveal from "./Reveal";
 import usePageVisibility from "../hooks/usePageVisibility";
 import { useTheme } from "../context/ThemeContext";
@@ -42,18 +42,18 @@ const educationData = [
         id: 2,
         code: "2022 — Present",
         title: "Professional Certifications",
-        institution: "Coursera · Google · Udemy",
+        institution: "Google · Cisco · Microsoft",
         detail: "Prompt engineering, artificial intelligence, modern web development, and programming languages.",
         ongoing: true,
         featured: false,
         Icon: FiAward,
         theme: "certifications",
-        tags: ["Prompt Engineering", "Google Cloud", "Full-Stack Web", "Python & AI"],
+        tags: ["Prompt Engineering", "Google Cloud", "Full-Stack Web", "Python & AI", "Programming Languages", "Databases", "Machine Learning"],
         diagramNodes: [
             { label: "Google", icon: SiGoogle },
-            { label: "Coursera", icon: SiCoursera },
+            { label: "Cisco", icon: TbNetwork },
             { label: "DeepLearning", icon: TbBrain },
-            { label: "Udemy", icon: SiUdemy }
+            { label: "Microsoft", icon: FiMonitor }
         ],
         actionLabel: "CREDENTIALS",
     },

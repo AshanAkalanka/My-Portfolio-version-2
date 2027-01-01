@@ -1,0 +1,202 @@
+.certificates-section {
+    padding: clamp(64px, 8vw, 120px) 0;
+    background: var(--page);
+    color: var(--ink);
+    scroll-margin-top: 74px;
+    overflow: clip;
+}
+.certificates-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: clamp(28px, 4vw, 56px);
+}
+.certificates-eyebrow svg { font-size: 16px; }
+.certificates-heading.design-section-header { margin-bottom: 36px; }
+.certificates-toggle, .certificate-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink);
+    background: var(--card);
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 600;
+    flex-shrink: 0;
+    transition: border-color .25s, background .25s;
+}
+.certificates-toggle:hover, .certificate-close:hover { border-color: var(--blue); }
+.certificates-viewport { overflow: clip; padding: 14px 0 20px; touch-action: pan-y; }
+.certificates-track { display: flex; width: max-content; will-change: transform; }
+.certificates-group {
+    display: flex;
+    gap: clamp(16px, 1.6vw, 26px);
+    padding-right: clamp(16px, 1.6vw, 26px);
+}
+.certificate-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: clamp(250px, 28vw, 390px);
+    text-align: left;
+    background: transparent;
+    color: var(--ink);
+    border: 0;
+    padding: 0;
+}
+.certificate-image {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.58;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    box-shadow: 0 4px 16px #0000000c;
+    transition: box-shadow .4s ease, transform .4s cubic-bezier(.2,.7,.2,1), border-color .4s;
+}
+.certificate-image img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    object-fit: contain;
+    transition: transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.certificate-card:hover .certificate-image, .certificate-card:focus-visible .certificate-image {
+    transform: translateY(-5px);
+    border-color: var(--blue);
+    box-shadow: 0 12px 28px #00000020;
+}
+.certificate-card:hover img { transform: scale(1.025); }
+.certificate-expand {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: white;
+    background: #142033bb;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity .25s, transform .25s;
+}
+.certificate-card:hover .certificate-expand, .certificate-card:focus-visible .certificate-expand { opacity: 1; transform: none; }
+.certificate-title { font-weight: 700; font-size: 16px; line-height: 1.4; margin-top: 14px; }
+.certificate-issuer { color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 3px; }
+.certificates-viewport.is-static { overflow-x: auto; touch-action: auto; }
+.is-static .certificates-track { will-change: auto; }
+.certificate-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    width: min(900px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    color: var(--ink);
+}
+.certificate-dialog::backdrop { background: #000a; backdrop-filter: blur(5px); }
+.certificate-dialog-content { padding: 18px; }
+.certificate-dialog-content img { width: 100%; max-height: 68vh; object-fit: contain; border-radius: 8px; }
+.certificate-dialog-content h3 { font-size: clamp(18px, 3vw, 26px); font-weight: 700; margin: 14px 0 2px; }
+.certificate-dialog-content p { color: var(--muted); margin: 0; }
+.certificate-close { position: absolute; right: 24px; top: 24px; width: 42px; padding: 0; z-index: 1; }
+@media (max-width: 767px) {
+    .certificates-heading { align-items: flex-start; }
+    
+    .certificates-toggle { padding: 0; width: 44px; }
+    .certificates-toggle span { display: none; }
+    .certificate-card { width: min(78vw, 340px); }
+    .certificates-group { gap: 16px; padding-right: 16px; }
+    .certificate-title { font-size: 15px; }
+    .certificate-dialog-content { padding: 12px; }
+    .certificate-close { top: 16px; right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .certificates-section *, .certificates-section *::before, .certificates-section *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+.certificates-linkedin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: border-color .2s, color .2s, transform .2s;
+}
+.certificates-linkedin svg { font-size: 18px; }
+.certificates-linkedin:hover { color: var(--blue); border-color: var(--blue); transform: translateY(-2px); }
+@media (max-width: 767px) {
+    .certificates-heading.design-section-header { flex-wrap: wrap; }
+    .certificates-linkedin { min-height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .certificates-linkedin { transition: none; }
+    .certificates-linkedin:hover { transform: none; }
+}
+
+.certificates-linkedin {
+    border-color: color-mix(in srgb, var(--blue) 28%, var(--line));
+    background: color-mix(in srgb, var(--blue) 6%, var(--card));
+    gap: 10px;
+    box-shadow: 0 3px 12px #0000000a;
+}
+.certificates-linkedin .certificates-link-arrow {
+    font-size: 16px;
+    color: var(--blue);
+    transition: transform .25s ease;
+}
+.certificates-linkedin:hover .certificates-link-arrow { transform: translateX(3px); }
+@media (max-width: 767px) {
+    .certificates-section { position: relative; padding-bottom: 100px; }
+    .certificates-heading.design-section-header { display: block; text-align: center; }
+    .certificates-linkedin {
+        position: absolute;
+        left: 50%;
+        bottom: 28px;
+        transform: translateX(-50%);
+        min-height: 46px;
+        padding: 0 20px;
+        white-space: nowrap;
+    }
+    .certificates-linkedin:hover { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .certificates-linkedin .certificates-link-arrow { transition: none; }
+}
+
+.certificates-linkedin,
+.certificates-linkedin:hover {
+    background: #245fe8;
+    border-color: #245fe8;
+    color: #fff;
+}
+.certificates-linkedin .certificates-link-arrow { color: inherit; }
+.dark .certificates-linkedin,
+.dark .certificates-linkedin:hover {
+    background: #33ff94;
+    border-color: #33ff94;
+    color: #07180e;
+}
