@@ -14,6 +14,7 @@ import {
     FiBriefcase
 } from "react-icons/fi";
 import { TbBrain, TbNetwork } from "react-icons/tb";
+import { FaGraduationCap } from "react-icons/fa";
 import { SiGoogle } from "react-icons/si";
 import Reveal from "./Reveal";
 import usePageVisibility from "../hooks/usePageVisibility";
@@ -25,12 +26,12 @@ const educationData = [
         code: "2019 — 2022",
         title: "Advanced Level (Commerce Stream)",
         institution: "Eheliyagoda Central College",
-        detail: "Accounting, Business Studies, Information Technology, and practical commerce fundamentals.",
+        detail: "Accounting, Business Studies, ICT, and practical commerce fundamentals.",
         ongoing: false,
         featured: false,
         Icon: FiBookOpen,
         theme: "commerce",
-        tags: ["Information Technology", "Business Studies", "Accounting"],
+        tags: ["ICT", "Business Studies", "Accounting"],
         diagramNodes: [
             { label: "IT & Systems", icon: FiMonitor },
             { label: "Accounting", icon: FiFileText },
@@ -82,7 +83,6 @@ const educationCards = [...educationData].reverse();
 
 export default function Education({ id = "education" }) {
     const carouselRef = useRef(null);
-    const touchStartX = useRef(null);
     const [activeCard, setActiveCard] = useState(0);
     const [autoPlay, setAutoPlay] = useState(true);
     const [interacting, setInteracting] = useState(false);
@@ -163,57 +163,6 @@ export default function Education({ id = "education" }) {
         };
     };
 
-    const getMobileCardStyle = (position) => {
-        if (position === 0) {
-            return {
-                x: "0%",
-                scale: 1,
-                zIndex: 20,
-                opacity: 1,
-                pointerEvents: "auto",
-                filter: "brightness(1) blur(0px)",
-                boxShadow: isDark
-                    ? "0 22px 55px -10px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08)"
-                    : "0 18px 45px -10px rgba(16, 42, 76, 0.16), 0 0 0 1px rgba(220, 228, 240, 0.8)",
-            };
-        }
-        if (position === -1) {
-            return {
-                x: "-30%",
-                scale: 0.88,
-                zIndex: 10,
-                opacity: 0.5,
-                pointerEvents: "auto",
-                filter: isDark ? "brightness(0.65) blur(0.5px)" : "brightness(0.92) blur(0.5px)",
-                boxShadow: isDark
-                    ? "0 10px 25px -5px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04)"
-                    : "0 10px 25px -5px rgba(16, 42, 76, 0.08), 0 0 0 1px rgba(220, 228, 240, 0.5)",
-            };
-        }
-        if (position === 1) {
-            return {
-                x: "30%",
-                scale: 0.88,
-                zIndex: 10,
-                opacity: 0.5,
-                pointerEvents: "auto",
-                filter: isDark ? "brightness(0.65) blur(0.5px)" : "brightness(0.92) blur(0.5px)",
-                boxShadow: isDark
-                    ? "0 10px 25px -5px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04)"
-                    : "0 10px 25px -5px rgba(16, 42, 76, 0.08), 0 0 0 1px rgba(220, 228, 240, 0.5)",
-            };
-        }
-        return {
-            x: position > 0 ? "50%" : "-50%",
-            scale: 0.75,
-            zIndex: 2,
-            opacity: 0,
-            pointerEvents: "none",
-            filter: "brightness(0.5) blur(2px)",
-            boxShadow: "none",
-        };
-    };
-
     return (
         <section id={id || undefined} className="design-section education-section">
             {!isDark && (
@@ -222,7 +171,7 @@ export default function Education({ id = "education" }) {
                     <div className="education-corner-pattern education-corner-pattern--bottom-right" aria-hidden="true" />
                 </>
             )}
-            <div className="design-container education-container-wrap" ref={carouselRef}>
+            <div className="design-container education-container-wrap">
                 {/* Centered Main Header */}
                 <Reveal className="education-center-header">
                     <p className="design-eyebrow"><span>04</span> EDUCATION</p>
@@ -235,6 +184,7 @@ export default function Education({ id = "education" }) {
                    ======================================================== */}
                 <div
                     className="education-desktop-stage-wrap"
+                    ref={carouselRef}
                     role="region"
                     aria-roledescription="carousel"
                     aria-label="Education journey stacked cards"
@@ -291,12 +241,24 @@ export default function Education({ id = "education" }) {
 
                                             {/* Action Button */}
                                             <div className="education-stack-action">
-                                                <span className="education-action-pill">
-                                                    <span>{item.actionLabel}</span>
-                                                    <span className="education-action-arrow">
-                                                        <FiArrowRight size={15} />
+                                                {item.id === 2 ? (
+                                                    <a href="#certificates" className="education-certificates-link"
+                                                        tabIndex={position === 0 ? 0 : -1}
+                                                        onClick={event => {
+                                                            if (position !== 0) {
+                                                                event.preventDefault();
+                                                                selectCard(index);
+                                                            }
+                                                            setAutoPlay(false);
+                                                        }}>
+                                                        View Certificates <FiArrowRight size={16} aria-hidden="true" />
+                                                    </a>
+                                                ) : (
+                                                    <span className="education-action-pill">
+                                                        <span>{item.actionLabel}</span>
+                                                        <span className="education-action-arrow"><FiArrowRight size={15} /></span>
                                                     </span>
-                                                </span>
+                                                )}
                                             </div>
                                         </div>
 
@@ -371,107 +333,49 @@ export default function Education({ id = "education" }) {
                     </div>
                 </div>
 
-                {/* ========================================================
-                   MOBILE VIEW (< 768px): 3D Stack View with Original Mobile Card Content
-                   ======================================================== */}
-                <div
-                    className="education-mobile-wrap"
-                    role="region"
-                    aria-roledescription="carousel"
-                    aria-label="Education journey mobile stack"
-                >
-                    <div
-                        className="education-mobile-stage"
-                        tabIndex={0}
-                        onTouchStart={(e) => {
-                            touchStartX.current = e.touches[0].clientX;
-                        }}
-                        onTouchEnd={(e) => {
-                            if (touchStartX.current === null) return;
-                            const diff = e.changedTouches[0].clientX - touchStartX.current;
-                            if (diff > 35) {
-                                setAutoPlay(false);
-                                moveCards(-1);
-                            } else if (diff < -35) {
-                                setAutoPlay(false);
-                                moveCards(1);
-                            }
-                            touchStartX.current = null;
-                        }}
-                    >
-                        {educationCards.map((item, index) => {
-                            const total = educationCards.length;
-                            let position = index - activeCard;
-                            if (position > total / 2) position -= total;
-                            if (position < -total / 2) position += total;
-
-                            const Icon = item.Icon;
-
-                            return (
-                                <motion.div
-                                    key={item.id}
-                                    className={`education-mobile-card-slot ${position === 0 ? "is-active-slot" : "is-stacked-slot"}`}
-                                    animate={getMobileCardStyle(position)}
-                                    transition={reducedMotion ? { duration: 0 } : { duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
-                                    onClick={() => {
-                                        if (position !== 0) {
-                                            selectCard(index);
-                                        }
-                                    }}
-                                >
-                                    <article className="education-card">
-                                        <div className="education-card-art" aria-hidden="true">
-                                            <span className="education-card-orbit" />
-                                            <Icon />
-                                        </div>
-                                        <div className="education-card-top">
-                                            <span>{item.code}</span>
-                                        </div>
-                                        <div className="education-card-copy">
-                                            <span className="education-card-number">0{index + 1} / EDUCATION</span>
-                                            <h3>{item.title}</h3>
-                                            <strong>{item.institution}</strong>
-                                            <p>{item.detail}</p>
-                                        </div>
-                                    </article>
-                                </motion.div>
-                            );
-                        })}
-                    </div>
-
-                    {/* Mobile Controls: Left Arrow + Dots + Right Arrow */}
-                    <div className="education-desktop-controls education-mobile-controls">
-                        <button
-                            type="button"
-                            onClick={() => { setAutoPlay(false); moveCards(-1); }}
-                            aria-label="Previous education card"
-                            className="education-ctrl-chevron"
-                        >
-                            <FiChevronLeft size={28} strokeWidth={2.4} />
-                        </button>
-
-                        <div className="education-desktop-dots" role="tablist" aria-label="Education cards switcher">
-                            {educationCards.map((item, index) => (
-                                <button
-                                    key={item.id}
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={index === activeCard}
-                                    className={`education-dot ${index === activeCard ? "is-active" : ""}`}
-                                    onClick={() => { setAutoPlay(false); selectCard(index); }}
-                                    aria-label={`Show ${item.title}`}
-                                />
-                            ))}
+                <div className="education-mobile-layout">
+                    <header className="education-mobile-heading">
+                        <p className="design-eyebrow"><span>04</span> EDUCATION</p>
+                        <h2>My Learning Journey</h2>
+                        <p className="design-section-description">The foundation behind my work, and a journey that's still unfolding.</p>
+                    </header>
+                    <article className="education-mobile-degree">
+                        <div className="education-mobile-degree-top">
+                            <div className="education-mobile-university">
+                                <span className="education-mobile-logo" aria-hidden="true"><FaGraduationCap /></span>
+                                <div>
+                                    <h3>Sri Lanka Institute of Information Technology</h3>
+                                </div>
+                            </div>
+                            <span className="education-mobile-status">Undergraduate</span>
                         </div>
-
-                        <button
-                            type="button"
-                            onClick={() => { setAutoPlay(false); moveCards(1); }}
-                            aria-label="Next education card"
-                            className="education-ctrl-chevron"
-                        >
-                            <FiChevronRight size={28} strokeWidth={2.4} />
-                        </button>
+                        <p className="education-mobile-meta">Bachelor's degree</p>
+                        <h3 className="education-mobile-degree-title">BSc (Hons) in Information Technology</h3>
+                        <p className="education-mobile-specialization">Specialising in Artificial Intelligence</p>
+                        <div className="education-mobile-tags">
+                            {educationData[2].tags.map(tag => <span key={tag}>{tag}</span>)}
+                        </div>
+                        <p className="education-mobile-footer">Undergraduate Studies · {educationData[2].code}</p>
+                    </article>
+                    <div className="education-mobile-timeline">
+                        <h3>Earlier Education</h3>
+                        {[educationData[1], educationData[0]].map(item => (
+                            <article className="education-mobile-timeline-item" key={item.id}>
+                                <h4>{item.title}</h4>
+                                <p>{item.institution}</p>
+                                <p>{item.code}</p>
+                                <details className="education-mobile-details">
+                                    <summary>Study details</summary>
+                                    <p>{item.detail}</p>
+                                    {item.id === 2 && <a href="#certificates" className="education-certificates-link">
+                                        View Certificates <FiArrowRight size={16} aria-hidden="true" />
+                                    </a>}
+                                    {item.id !== 2 && <div className="education-mobile-tags">
+                                        {item.tags.map(tag => <span key={tag}>{tag}</span>)}
+                                    </div>}
+                                </details>
+                            </article>
+                        ))}
                     </div>
                 </div>
             </div>

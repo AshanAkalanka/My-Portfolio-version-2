@@ -3402,3 +3402,172 @@ button:disabled { cursor: wait; opacity: .65; }
   }
   .featured-showcase .carousel-side-arrow { display: none; }
 }
+
+/* Mobile education layout */
+.education-mobile-layout { display: none; }
+@media (max-width: 767px) {
+  .education-section .education-center-header,
+  .education-section .education-desktop-stage-wrap { display: none !important; }
+  .education-mobile-layout { display: block; padding-block: 8px 12px; }
+  .education-mobile-heading { margin-bottom: 28px; }
+  .education-mobile-heading .design-eyebrow {
+    justify-content: flex-start;
+    margin-bottom: 10px;
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+  .education-mobile-heading h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(36px, 10vw, 48px);
+    font-weight: 750;
+    letter-spacing: -.055em;
+    line-height: 1.12;
+  }
+  .education-mobile-heading h2 span { color: var(--blue); }
+  .education-mobile-degree {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    padding: clamp(18px, 5vw, 26px);
+    box-shadow: 0 8px 28px #0000000a;
+  }
+  .education-mobile-degree-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    justify-content: space-between;
+    margin-bottom: 26px;
+  }
+  .education-mobile-university { display: flex; align-items: center; gap: 12px; flex: 1 1 190px; }
+  .education-mobile-logo {
+    flex: 0 0 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--alternate);
+    color: var(--blue);
+    font-weight: 800;
+    font-size: 25px;
+    line-height: 1;
+  }
+  .education-mobile-university h3 { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.4; }
+  .education-mobile-university p, .education-mobile-footer, .education-mobile-timeline-item p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .education-mobile-university p { margin: 3px 0 0; }
+  .education-mobile-status {
+    border: 1px solid color-mix(in srgb, var(--blue) 45%, var(--line));
+    border-radius: 999px;
+    padding: 5px 10px;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .education-mobile-meta {
+    color: var(--subtle);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  .education-mobile-degree-title { font-size: clamp(21px, 6vw, 27px); font-weight: 750; letter-spacing: -.04em; line-height: 1.25; margin: 0; }
+  .education-mobile-specialization { color: var(--blue); font-size: 16px; line-height: 1.5; font-weight: 600; margin: 8px 0 20px; }
+  .education-mobile-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .education-mobile-tags span {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--alternate);
+    color: var(--muted);
+    padding: 6px 10px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .education-mobile-footer { border-top: 1px solid var(--line); padding-top: 15px; margin: 20px 0 0; }
+  .education-mobile-timeline { margin-top: 32px; }
+  .education-mobile-timeline > h3 { font-size: 21px; font-weight: 700; letter-spacing: -.035em; margin: 0 0 20px; }
+  .education-mobile-timeline-item { position: relative; border-left: 2px solid var(--line); padding: 0 0 22px 20px; margin-left: 5px; }
+  .education-mobile-timeline-item::before { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); left: -6px; top: 5px; }
+  .education-mobile-timeline-item h4 { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+  .education-mobile-timeline-item p { margin: 0; }
+}
+
+@media (max-width: 767px) {
+  .education-mobile-details { margin-top: 8px; }
+  .education-mobile-details summary { color: var(--blue); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .education-mobile-details > p { margin: 8px 0; }
+}
+
+@media (max-width: 767px) {
+  .education-mobile-heading { text-align: center; margin-bottom: 32px; }
+  .education-mobile-heading .design-eyebrow { justify-content: center; margin-bottom: 18px; }
+  .education-mobile-heading h2 {
+    font-size: clamp(29px, 8.4vw, 35px);
+    font-weight: 750;
+    letter-spacing: -.055em;
+    line-height: 1.16;
+  }
+  .education-mobile-heading .design-section-description { margin: 16px auto 0; max-width: 38ch; font-size: 14px; }
+  .education-mobile-degree { border-color: var(--line); }
+  .education-mobile-logo {
+    color: var(--blue);
+    background: color-mix(in srgb, var(--blue) 10%, var(--card));
+    border-color: color-mix(in srgb, var(--blue) 24%, var(--line));
+  }
+  .education-mobile-logo svg { width: 26px; height: 26px; }
+  .education-mobile-tags span {
+    color: var(--blue);
+    background: color-mix(in srgb, var(--blue) 8%, var(--card));
+    border-color: color-mix(in srgb, var(--blue) 25%, var(--line));
+    font-weight: 600;
+    padding: 6px 10px;
+  }
+  .education-mobile-timeline > h3 { color: var(--ink); }
+}
+
+@media (max-width: 767px) {
+  .education-mobile-logo {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    flex-basis: 38px;
+    height: 38px;
+    color: var(--blue);
+  }
+  .education-mobile-logo svg { width: 34px; height: 34px; }
+}
+
+.education-certificates-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .2s ease;
+}
+.dark .education-certificates-link { color: #07180e; }
+.education-certificates-link:hover { transform: translateY(-2px); }
+.education-mobile-timeline-item .education-certificates-link { margin: 8px 0 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .education-certificates-link { transition: none; }
+  .education-certificates-link:hover { transform: none; }
+}
+
+@media (max-width: 767px) {
+  .education-mobile-cert-tags { margin: 10px 0 4px; }
+}
