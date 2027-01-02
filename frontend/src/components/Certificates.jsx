@@ -8,7 +8,7 @@ const images = require.context("../assets", false, /\.webp$/);
 const certificates = [
     ["Introduction to Amazon Q Developer (Technical)", "AWS Training & Certification"],
     ["AI Capabilities and Limitations", "Claude Academy"],
-    ["Hour of Code", "Certificate of Completion"],
+    ["Hour of Code", "Code.org"],
     ["Start Writing Prompts like a Pro", "Google · Coursera"],
     ["Agentic AI and AI Agents: A Primer for Leaders", "Vanderbilt University · Coursera"],
     ["Introduction to Modern AI", "Cisco Networking Academy"],

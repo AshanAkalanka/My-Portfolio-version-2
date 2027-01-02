@@ -3403,9 +3403,9 @@ button:disabled { cursor: wait; opacity: .65; }
   .featured-showcase .carousel-side-arrow { display: none; }
 }
 
-/* Mobile education layout */
+/* Shared education layout */
 .education-mobile-layout { display: none; }
-@media (max-width: 767px) {
+@media all {
   .education-section .education-center-header,
   .education-section .education-desktop-stage-wrap { display: none !important; }
   .education-mobile-layout { display: block; padding-block: 8px 12px; }
@@ -3500,13 +3500,13 @@ button:disabled { cursor: wait; opacity: .65; }
   .education-mobile-timeline-item p { margin: 0; }
 }
 
-@media (max-width: 767px) {
+@media all {
   .education-mobile-details { margin-top: 8px; }
   .education-mobile-details summary { color: var(--blue); font-size: 13px; font-weight: 600; cursor: pointer; }
   .education-mobile-details > p { margin: 8px 0; }
 }
 
-@media (max-width: 767px) {
+@media all {
   .education-mobile-heading { text-align: center; margin-bottom: 32px; }
   .education-mobile-heading .design-eyebrow { justify-content: center; margin-bottom: 18px; }
   .education-mobile-heading h2 {
@@ -3533,7 +3533,7 @@ button:disabled { cursor: wait; opacity: .65; }
   .education-mobile-timeline > h3 { color: var(--ink); }
 }
 
-@media (max-width: 767px) {
+@media all {
   .education-mobile-logo {
     background: transparent;
     border: 0;
@@ -3568,6 +3568,20 @@ button:disabled { cursor: wait; opacity: .65; }
   .education-certificates-link:hover { transform: none; }
 }
 
-@media (max-width: 767px) {
+@media all {
   .education-mobile-cert-tags { margin: 10px 0 4px; }
+}
+
+@media (min-width: 768px) {
+  .education-section .education-container-wrap { max-width: 960px; margin-inline: auto; }
+  .education-mobile-heading { margin-bottom: 44px; }
+  .education-mobile-heading h2 { font-size: clamp(36px, 4vw, 49px); }
+  .education-mobile-heading .design-section-description { font-size: 16px; max-width: 540px; }
+  .education-mobile-degree { padding: 32px; border-radius: 22px; }
+  .education-mobile-university h3 { font-size: 17px; }
+  .education-mobile-degree-title { font-size: 30px; }
+  .education-mobile-specialization { font-size: 18px; }
+  .education-mobile-timeline { margin-top: 42px; }
+  .education-mobile-timeline-item { padding-bottom: 26px; }
+  .education-mobile-timeline-item h4 { font-size: 18px; }
 }
