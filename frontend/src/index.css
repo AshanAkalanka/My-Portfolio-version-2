@@ -3393,3 +3393,12 @@ button:disabled { cursor: wait; opacity: .65; }
   .skill-card-top { align-items: flex-start; }
   .skill-card-badge { padding: 4px 9px; }
 }
+
+@media (max-width: 767px) {
+  .featured-showcase .featured-slide {
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .featured-showcase .carousel-side-arrow { display: none; }
+}

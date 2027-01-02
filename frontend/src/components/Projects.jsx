@@ -117,6 +117,8 @@ export default function Projects({ id = "projects" }) {
     const [interacting, setInteracting] = useState(false);
     const [showAllProjects, setShowAllProjects] = useState(false);
     const showcaseRef = useRef(null);
+    const swipeStart = useRef(null);
+    const suppressClickUntil = useRef(0);
     const archiveAnchorRef = useRef(null);
     const inView = useInView(showcaseRef, { amount: 0.35 });
     const pageVisible = usePageVisibility();
@@ -137,6 +139,25 @@ export default function Projects({ id = "projects" }) {
         const timer = window.setInterval(() => changeSlide(1), 6000);
         return () => window.clearInterval(timer);
     }, [autoPlay, interacting, inView, pageVisible, reducedMotion, changeSlide, activeSlide]);
+    const handleTouchStart = (event) => {
+        if (!event.target.closest(".featured-slide") || event.touches.length !== 1) return;
+        const touch = event.touches[0];
+        swipeStart.current = { x: touch.clientX, y: touch.clientY };
+        setInteracting(true);
+    };
+    const handleTouchEnd = (event) => {
+        if (!swipeStart.current) return;
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - swipeStart.current.x;
+        const dy = touch.clientY - swipeStart.current.y;
+        swipeStart.current = null;
+        setInteracting(false);
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+            suppressClickUntil.current = Date.now() + 400;
+            setAutoPlay(false);
+            changeSlide(dx < 0 ? 1 : -1);
+        }
+    };
     const handleCarouselKey = (event) => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
             event.preventDefault();
@@ -148,7 +169,10 @@ export default function Projects({ id = "projects" }) {
             <div className="design-container">
                 <SectionHeader number="01" label="SELECTED WORK" title="A few things I've brought to life" description="From intelligent tools to everyday experiences. A selection of projects that put ideas into practice." action={<a className="design-text-link" href="https://github.com/AshanAkalanka" target="_blank" rel="noreferrer"><Github size={17} aria-hidden="true" /> All repositories <ArrowRight size={22} aria-hidden="true" /></a>} />
                 <div className="work-grid">
-                    <div ref={showcaseRef} className="featured-showcase" role="region" aria-roledescription="carousel" aria-label="Project showcase" onKeyDown={handleCarouselKey} onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onFocusCapture={() => setInteracting(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
+                    <div ref={showcaseRef} className="featured-showcase" role="region" aria-roledescription="carousel" aria-label="Project showcase" onKeyDown={handleCarouselKey} onPointerEnter={event => { if (event.pointerType === "mouse") setInteracting(true); }} onPointerLeave={event => { if (event.pointerType === "mouse") setInteracting(false); }}
+                        onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}
+                        onTouchCancel={() => { swipeStart.current = null; setInteracting(false); }}
+                        onClickCapture={event => { if (Date.now() < suppressClickUntil.current) { event.preventDefault(); event.stopPropagation(); } }} onFocusCapture={() => setInteracting(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
                         <AnimatePresence initial={false} mode="popLayout" custom={direction}>
                             <FeaturedSlide key={slides[activeSlide].slug} project={slides[activeSlide]} index={activeSlide} direction={direction} reducedMotion={reducedMotion} />
                         </AnimatePresence>

@@ -20,6 +20,7 @@ export function ThemeProvider({ children }) {
             localStorage.setItem("theme", "light");
         }
 
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", pageColor);
         root.style.backgroundColor = pageColor;
         document.body.style.backgroundColor = pageColor;
     }, [isDark]);
