@@ -3393,13 +3393,3 @@ button:disabled { cursor: wait; opacity: .65; }
   .skill-card-top { align-items: flex-start; }
   .skill-card-badge { padding: 4px 9px; }
 }
-
-/* Let Safari render its native bottom toolbar over the page. */
-.app-shell { min-height: 100dvh; }
-@media (max-width: 1023px) {
-  :root:not(.dark) .site-nav.safe-top-nav {
-    background: #fff;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
