@@ -20,6 +20,8 @@ export function ThemeProvider({ children }) {
             localStorage.setItem("theme", "light");
         }
 
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#000000" : "#ffffff");
+        document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')?.setAttribute("content", isDark ? "black-translucent" : "default");
         root.style.backgroundColor = pageColor;
         document.body.style.backgroundColor = pageColor;
     }, [isDark]);

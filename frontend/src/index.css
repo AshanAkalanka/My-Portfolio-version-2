@@ -3379,3 +3379,27 @@ button:disabled { cursor: wait; opacity: .65; }
 .skill-square-card--cloud::before,
 .skill-square-card--engineering::before { background: var(--skill-accent); }
 .skill-square-card { min-height: min-content; }
+
+/* Keep the skill count readable on narrow cards. */
+.skill-card-top { gap: 10px; }
+.skill-card-title-wrap { min-width: 0; flex: 1; }
+.skill-card-number { flex-shrink: 0; }
+.skill-card-badge {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  justify-content: center;
+}
+@media (max-width: 767px) {
+  .skill-card-top { align-items: flex-start; }
+  .skill-card-badge { padding: 4px 9px; }
+}
+
+/* Let Safari render its native bottom toolbar over the page. */
+.app-shell { min-height: 100dvh; }
+@media (max-width: 1023px) {
+  :root:not(.dark) .site-nav.safe-top-nav {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

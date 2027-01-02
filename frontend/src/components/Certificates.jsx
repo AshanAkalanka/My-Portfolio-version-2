@@ -30,6 +30,8 @@ export default function Certificates() {
     const hovering = useRef(false);
     const touching = useRef(false);
     const touchX = useRef(null);
+    const inputMode = useRef("keyboard");
+    const [interaction, setInteraction] = useState("keyboard");
     const [selected, setSelected] = useState(null);
     const reducedMotion = useReducedMotion();
     const visible = usePageVisibility();
@@ -86,7 +88,10 @@ export default function Certificates() {
     };
 
     return (
-        <section id="certificates" className="certificates-section" aria-labelledby="certificates-title">
+        <section id="certificates" className="certificates-section" aria-labelledby="certificates-title"
+            data-input={interaction}
+            onPointerDownCapture={() => { inputMode.current = "pointer"; setInteraction("pointer"); }}
+            onKeyDownCapture={() => { inputMode.current = "keyboard"; setInteraction("keyboard"); }}>
             <div className="design-container">
               <div className="design-section-header certificates-heading">
                 <div>
@@ -101,9 +106,9 @@ export default function Certificates() {
               </div>
             </div>
             <div ref={viewport} className={`certificates-viewport ${reducedMotion ? "is-static" : ""}`}
-                onMouseEnter={() => { hovering.current = true; }}
-                onMouseLeave={() => { hovering.current = false; }}
-                onFocus={() => { hovering.current = true; }}
+                onPointerEnter={(event) => { if (event.pointerType === "mouse") hovering.current = true; }}
+                onPointerLeave={(event) => { if (event.pointerType === "mouse") hovering.current = false; }}
+                onFocus={() => { if (inputMode.current === "keyboard") hovering.current = true; }}
                 onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) hovering.current = false; }}
                 onTouchStart={(event) => { touching.current = true; touchX.current = event.touches[0].clientX; }}
                 onTouchMove={swipe} onTouchEnd={endTouch} onTouchCancel={endTouch}>
@@ -112,7 +117,7 @@ export default function Certificates() {
                         <div className="certificates-group" key={copy} aria-hidden={copy ? true : undefined}>
                             {certificates.map((item, index) => (
                                 <button type="button" className="certificate-card" key={item.title}
-                                    tabIndex={copy ? -1 : 0} onFocus={() => { if (!copy) focusCard(index); }}
+                                    tabIndex={copy ? -1 : 0} onFocus={() => { if (!copy && inputMode.current === "keyboard") focusCard(index); }}
                                     onClick={() => setSelected(item)} aria-label={`View ${item.title} certificate`}>
                                     <span className="certificate-image">
                                         <img src={item.image} alt="" loading="lazy" draggable="false" />

@@ -200,3 +200,28 @@
     border-color: #33ff94;
     color: #07180e;
 }
+
+/* Touch and mouse taps should not retain keyboard focus rings. */
+.certificates-section[data-input="pointer"] .certificate-card:focus,
+.certificates-section[data-input="pointer"] .certificate-close:focus {
+    outline: none;
+}
+.certificates-section[data-input="pointer"] .certificate-card:focus-visible .certificate-image {
+    transform: none;
+    border-color: var(--line);
+    box-shadow: 0 4px 16px #0000000c;
+}
+.certificates-section[data-input="pointer"] .certificate-card:focus-visible .certificate-expand {
+    opacity: 0;
+    transform: translateY(5px);
+}
+@media (hover: none), (pointer: coarse) {
+    .certificate-card:hover .certificate-image {
+        transform: none;
+        border-color: var(--line);
+        box-shadow: 0 4px 16px #0000000c;
+    }
+    .certificate-card:hover img { transform: none; }
+    .certificate-card:hover .certificate-expand { opacity: 0; transform: translateY(5px); }
+    .certificate-close { width: 44px; min-height: 44px; }
+}
